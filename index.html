@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Dashboard de gastos pessoais: registre despesas, veja o total e um gráfico por categoria. Dados salvos no navegador.">
+    <title>Dashboard de Gastos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter+Tight:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow glow--a" aria-hidden="true"></div>
+    <div class="glow glow--b" aria-hidden="true"></div>
+
+    <main class="app">
+        <header class="head">
+            <div>
+                <p class="chip"><span class="chip__dot" aria-hidden="true"></span>controle financeiro pessoal</p>
+                <h1>Dashboard de<br>Gastos</h1>
+            </div>
+            <p class="head__month" id="mesAtual"></p>
+        </header>
+
+        <section class="cards" aria-label="Resumo">
+            <article class="stat">
+                <p class="stat__label">Total gasto</p>
+                <p class="stat__value" id="statTotal">R$ 0,00</p>
+            </article>
+            <article class="stat">
+                <p class="stat__label">Gastos registrados</p>
+                <p class="stat__value" id="statQtd">0</p>
+            </article>
+            <article class="stat">
+                <p class="stat__label">Maior gasto</p>
+                <p class="stat__value stat__value--sm" id="statMaior">—</p>
+            </article>
+        </section>
+
+        <div class="grid">
+            <section class="panel">
+                <h2 class="panel__title">Novo gasto</h2>
+                <form id="form" class="form" novalidate>
+                    <label class="field">
+                        <span class="field__label">Descrição</span>
+                        <input type="text" id="descricao" placeholder="Ex: mercado, uber, cinema" maxlength="40" autocomplete="off">
+                    </label>
+                    <div class="form__row">
+                        <label class="field">
+                            <span class="field__label">Valor (R$)</span>
+                            <input type="text" inputmode="decimal" id="valor" placeholder="0,00" autocomplete="off">
+                        </label>
+                        <label class="field">
+                            <span class="field__label">Categoria</span>
+                            <select id="categoria">
+                                <option value="alimentacao">Alimentação</option>
+                                <option value="transporte">Transporte</option>
+                                <option value="moradia">Moradia</option>
+                                <option value="lazer">Lazer</option>
+                                <option value="saude">Saúde</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </label>
+                    </div>
+                    <p class="form__error" id="erro" hidden></p>
+                    <button type="submit" class="btn">Adicionar gasto</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel__head">
+                    <h2 class="panel__title">Por categoria</h2>
+                    <select id="filtro" class="filtro" aria-label="Filtrar por categoria">
+                        <option value="todas">Todas</option>
+                        <option value="alimentacao">Alimentação</option>
+                        <option value="transporte">Transporte</option>
+                        <option value="moradia">Moradia</option>
+                        <option value="lazer">Lazer</option>
+                        <option value="saude">Saúde</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+                <div class="chart" id="chart"></div>
+                <p class="empty" id="chartVazio">Nenhum gasto registrado ainda.</p>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2 class="panel__title">Histórico</h2>
+            <ul class="lista" id="lista"></ul>
+            <p class="empty" id="listaVazia">Sua lista está vazia — adicione o primeiro gasto acima.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
